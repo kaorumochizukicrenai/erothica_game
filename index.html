@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIVE</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    #unity-container { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    #unity-canvas { width: 100%; height: 100%; background: #000; touch-action: none; display: block; }
+    #unity-loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 28px; height: 28px; border: 3px solid #39505b; border-top-color: #b9e9dc; border-radius: 50%; animation: spin 1s linear infinite; pointer-events:none; }
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="unity-container">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+  </div>
+  <div id="unity-loading" aria-label="Loading"></div>
+  <script>
+    var canvas = document.querySelector("#unity-canvas");
+    var loading = document.querySelector("#unity-loading");
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/bcb810e2aa3e06e3723b510871fc0494.loader.js";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/7b2abf1d3c7c263b47c6ab798418b3dd.data.unityweb",
+      frameworkUrl: buildUrl + "/0a394b45082b6a86dbe2c7f7c269dc30.framework.js.unityweb",
+      codeUrl: buildUrl + "/3900185fa0c7415d09e63a23aba4da38.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "CRENAI",
+      productName: "FIVE",
+      productVersion: "0.5.1",
+    };
+
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = () => {
+      createUnityInstance(canvas, config, (progress) => {
+        if (loading) loading.style.opacity = String(0.45 + progress * 0.55);
+      }).then((unityInstance) => {
+        if (loading) loading.remove();
+      }).catch((message) => {
+        alert(message);
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
